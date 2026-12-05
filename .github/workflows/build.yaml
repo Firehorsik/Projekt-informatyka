@@ -28,8 +28,8 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Check repository structure
-          shell: bash
-          run: bash scripts/check-repository.sh "$PROJECT_PATH"
+        shell: bash
+        run: bash scripts/check-repository.sh "$PROJECT_PATH"
       - name: Restore dependencies
         shell: bash
         run: dotnet restore "$PROJECT_PATH"
