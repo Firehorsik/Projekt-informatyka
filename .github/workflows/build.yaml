@@ -5,10 +5,13 @@ on:
   push:
     branches:
       - main
+    pull request:
+      branches:
+        - main
 
 env:
   DOTNET_VERSION: 10.0.x
-  PROJECT_PATH: ./Projekt-informatyka.csproj
+  PROJECT_PATH: ./src/ProjectThatDoesNotExist/Project.csproj
 
 jobs:
   build:
@@ -20,13 +23,13 @@ jobs:
         run: echo "Runner is ready"
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Check repository structure
-        shell: bash
-        run: bash scripts/check-repository.sh "$PROJECT_PATH"
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Check repository structure
+        shell: bash
+        run: bash scripts/check-repository.sh "$PROJECT_PATH"
       - name: Restore dependencies
         shell: bash
         run: dotnet restore "$PROJECT_PATH"
