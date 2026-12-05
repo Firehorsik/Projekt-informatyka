@@ -27,7 +27,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
-        - name: Check repository structure
+      - name: Check repository structure
           shell: bash
           run: bash scripts/check-repository.sh "$PROJECT_PATH"
       - name: Restore dependencies
